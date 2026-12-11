@@ -35,7 +35,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@master
+      - name: Install toolchain from rust-toolchain.toml
+        run: rustup show active-toolchain
       - uses: Swatinem/rust-cache@v2
       - name: Run kot_* unit tests
         run: |
