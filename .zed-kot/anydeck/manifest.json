@@ -1,0 +1,13 @@
+{
+  "manifest": 1,
+  "id": "com.zed-kot.anydeck",
+  "name": "zed-kot",
+  "version": "1.0.0",
+  "author": "crljn.labs",
+  "website": "https://github.com/michael-smao/zed-kot",
+  "sdk": ">=0.0.1,<1",
+  "source": "vskot",
+  "entry": "VsKotSource",
+  "systems": ["macos"],
+  "icon": "icon.png"
+}

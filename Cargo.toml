@@ -121,10 +121,13 @@ members = [
     "crates/journal",
     "crates/json_schema_store",
     "crates/keymap_editor",
+    "crates/kot_anydeck", # kot: Anydeck Unix socket bridge (SPEC-05)
     "crates/kot_change_review", # kot: inline change review & Claude Code attribution
     "crates/kot_completion", # kot: local Ollama tab completion, read-ahead & usage stats
     "crates/kot_intellij", # kot: IntelliJ Search Everywhere, Go to Class/Symbol, contextual F7
+    "crates/kot_python", # kot: Python venv discovery, post-RC zsh activation & terminal sessions (SPEC-07)
     "crates/kot_team", # kot: team defaults, quiet-mode policies, in-memory secrets
+    "crates/kot_worktrees", # kot: Git worktree switcher & .env seeding (SPEC-06)
     "crates/language",
     "crates/language_core",
     "crates/language_detection",
@@ -404,10 +407,13 @@ install_cli = { path = "crates/install_cli" }
 journal = { path = "crates/journal" }
 json_schema_store = { path = "crates/json_schema_store" }
 keymap_editor = { path = "crates/keymap_editor" }
+kot_anydeck = { path = "crates/kot_anydeck" } # kot:
 kot_change_review = { path = "crates/kot_change_review" } # kot:
 kot_completion = { path = "crates/kot_completion" } # kot:
 kot_intellij = { path = "crates/kot_intellij" } # kot:
+kot_python = { path = "crates/kot_python" } # kot:
 kot_team = { path = "crates/kot_team" } # kot:
+kot_worktrees = { path = "crates/kot_worktrees" } # kot:
 language = { path = "crates/language" }
 language_core = { path = "crates/language_core" }
 language_detection = { path = "crates/language_detection" }

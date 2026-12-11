@@ -405,24 +405,50 @@ impl Project {
             let mut env = env_task.await.unwrap_or_default();
             env.extend(settings.env);
 
-            let activation_script = maybe!(async {
-                for toolchain in toolchains {
-                    let Some(toolchain) = toolchain.await else {
-                        continue;
-                    };
-                    let language = lang_registry
-                        .language_for_name(&toolchain.language_name.0)
-                        .await
-                        .ok();
-                    let lister = language?.toolchain_lister()?;
-                    let future =
-                        cx.update(|cx| lister.activation_script(&toolchain, shell_kind, cx));
-                    return Some(future.await);
+            // kot: SPEC-07 post-RC zsh activation hook (beats pyenv init in ~/.zshrc)
+            let kot_zsh_hook_active = if !is_via_remote
+                && detect_venv
+                && Path::new(&shell_program)
+                    .file_name()
+                    .and_then(|n| n.to_str())
+                    .is_some_and(|n| n == "zsh")
+                && let Some(loc) = settings_location
+            {
+                let hook_dir = util::paths::home_dir()
+                    .join(".zed-kot/shell-hooks")
+                    .join(format!("wt-{}", loc.worktree_id.to_usize()));
+                if hook_dir.join(".zshrc").is_file() {
+                    env.insert("ZDOTDIR".to_string(), hook_dir.to_string_lossy().into_owned());
+                    true
+                } else {
+                    false
                 }
-                None
-            })
-            .await
-            .unwrap_or_default();
+            } else {
+                false
+            };
+
+            let activation_script = if kot_zsh_hook_active {
+                Vec::new()
+            } else {
+                maybe!(async {
+                    for toolchain in toolchains {
+                        let Some(toolchain) = toolchain.await else {
+                            continue;
+                        };
+                        let language = lang_registry
+                            .language_for_name(&toolchain.language_name.0)
+                            .await
+                            .ok();
+                        let lister = language?.toolchain_lister()?;
+                        let future =
+                            cx.update(|cx| lister.activation_script(&toolchain, shell_kind, cx));
+                        return Some(future.await);
+                    }
+                    None
+                })
+                .await
+                .unwrap_or_default()
+            };
 
             let builder = project
                 .update(cx, move |_, cx| {

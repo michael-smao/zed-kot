@@ -9527,6 +9527,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 
 [[package]]
+name = "kot_anydeck"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "editor",
+ "futures 0.3.34",
+ "gpui",
+ "kot_change_review",
+ "kot_completion",
+ "kot_team",
+ "menu",
+ "parking_lot",
+ "project",
+ "serde",
+ "serde_json",
+ "smol",
+ "util",
+ "workspace",
+]
+
+[[package]]
 name = "kot_change_review"
 version = "0.1.0"
 dependencies = [
@@ -9606,6 +9627,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "kot_python"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "gpui",
+ "kot_team",
+ "language",
+ "parking_lot",
+ "picker",
+ "project",
+ "serde",
+ "serde_json",
+ "ui",
+ "util",
+ "workspace",
+ "worktree",
+]
+
+[[package]]
 name = "kot_team"
 version = "0.1.0"
 dependencies = [
@@ -9617,6 +9657,24 @@ dependencies = [
  "regex",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "kot_worktrees"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "editor",
+ "globset",
+ "gpui",
+ "kot_team",
+ "menu",
+ "picker",
+ "project",
+ "theme",
+ "ui",
+ "util",
+ "workspace",
 ]
 
 [[package]]
@@ -22895,10 +22953,13 @@ dependencies = [
  "journal",
  "json_schema_store",
  "keymap_editor",
+ "kot_anydeck",
  "kot_change_review",
  "kot_completion",
  "kot_intellij",
+ "kot_python",
  "kot_team",
+ "kot_worktrees",
  "language",
  "language_extension",
  "language_model",

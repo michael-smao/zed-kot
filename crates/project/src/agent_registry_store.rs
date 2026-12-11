@@ -215,6 +215,12 @@ impl AgentRegistryStore {
             return;
         }
 
+        // kot: SPEC-01 REQ-01.2/01.3 — quiet mode disables external AI agents
+        // and forbids cold-start fetches from cdn.agentclientprotocol.com.
+        if true {
+            return;
+        }
+
         self.is_fetching = true;
         self.fetch_error = None;
         self.last_refresh = Some(Instant::now());
@@ -300,6 +306,12 @@ impl AgentRegistryStore {
         cx: &mut Context<Self>,
     ) {
         if DisableAiSettings::get_global(cx).disable_ai {
+            return;
+        }
+
+        // kot: SPEC-01 REQ-01.2/01.3 — quiet mode disables external AI agents
+        // and forbids cold-start fetches from cdn.agentclientprotocol.com.
+        if true {
             return;
         }
 

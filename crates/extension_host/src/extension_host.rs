@@ -465,7 +465,10 @@ impl ExtensionStore {
             initial_index_load.await;
             this.update(cx, |this, cx| this.auto_install_extensions(cx))
                 .ok();
-            this.update(cx, |this, cx| this.check_for_updates(cx)).ok();
+            // kot: SPEC-01 REQ-01.3 — do not poll api.zed.dev for extension updates on cold start
+            if false {
+                this.update(cx, |this, cx| this.check_for_updates(cx)).ok();
+            }
         })
         .detach();
 
