@@ -2,6 +2,13 @@
 
 All notable changes to `zed-kot` are documented in this file.
 
+## [0.1.4] - 2026-12-11
+
+### Typography & Quiet UX Polish
+
+- Lowered default font sizes from Zed's oversized `16px` UI / `15px` editor (`comfortable` line height) to crisp IntelliJ-density defaults: `ui_font_size: 13`, `buffer_font_size: 13`, and `buffer_line_height: "standard"`.
+- Locked `suggest_extensions: false` in `MANAGED_SETTINGS_JSON` so noisy upstream extension popups (Emmet / recommended file extensions) never interrupt editing.
+
 ## [0.1.3] - 2026-12-11
 
 ### IntelliJ Layout Defaults

@@ -3,8 +3,8 @@
 // To see all default settings without changing your custom settings,
 // run `zed: open default settings` from the command palette (cmd-shift-p).
 {
-  "ui_font_size": 14,
-  "buffer_font_size": 14,
+  "ui_font_size": 13,
+  "buffer_font_size": 13,
   "theme": {
     "mode": "system",
     "light": "IntelliJ Islands Light",
