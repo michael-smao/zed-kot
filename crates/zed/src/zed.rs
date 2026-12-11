@@ -777,8 +777,6 @@ fn initialize_panels(window: &mut Window, cx: &mut Context<Workspace>) -> Task<a
         let outline_panel = OutlinePanel::load(workspace_handle.clone(), cx.clone());
         let terminal_panel = TerminalPanel::load(workspace_handle.clone(), cx.clone());
         let git_panel = GitPanel::load(workspace_handle.clone(), cx.clone());
-        let channels_panel =
-            collab_ui::collab_panel::CollabPanel::load(workspace_handle.clone(), cx.clone());
         let debug_panel = DebugPanel::load(workspace_handle.clone(), cx);
 
         async fn add_panel_when_ready(
@@ -796,12 +794,23 @@ fn initialize_panels(window: &mut Window, cx: &mut Context<Workspace>) -> Task<a
             }
         }
 
+        // kot: SPEC-01 REQ-01.3 — do not load Zed cloud CollabPanel in zed-kot
+        let channels_future = async {
+            if kot_team::ZED_CLOUD_ENABLED {
+                let channels_panel = collab_ui::collab_panel::CollabPanel::load(
+                    workspace_handle.clone(),
+                    cx.clone(),
+                );
+                add_panel_when_ready(channels_panel, workspace_handle.clone(), cx.clone()).await;
+            }
+        };
+
         futures::join!(
             add_panel_when_ready(project_panel, workspace_handle.clone(), cx.clone()),
             add_panel_when_ready(outline_panel, workspace_handle.clone(), cx.clone()),
             add_panel_when_ready(terminal_panel, workspace_handle.clone(), cx.clone()),
             add_panel_when_ready(git_panel, workspace_handle.clone(), cx.clone()),
-            add_panel_when_ready(channels_panel, workspace_handle.clone(), cx.clone()),
+            channels_future,
             add_panel_when_ready(debug_panel, workspace_handle.clone(), cx.clone()),
             initialize_agent_panel(workspace_handle.clone(), cx.clone()).map(|r| r.log_err()),
         );
@@ -824,9 +833,11 @@ fn setup_or_teardown_ai_panel<P: Panel>(
     ) -> Task<anyhow::Result<Entity<P>>>
     + 'static,
 ) -> Task<anyhow::Result<()>> {
-    let disable_ai = SettingsStore::global(cx)
-        .get::<DisableAiSettings>(None)
-        .disable_ai
+    // kot: SPEC-01 REQ-01.2 — quiet mode forces AgentPanel off while leaving edit_prediction intact
+    let disable_ai = !kot_team::AGENT_CHAT_ENABLED
+        || SettingsStore::global(cx)
+            .get::<DisableAiSettings>(None)
+            .disable_ai
         || cfg!(test);
     let existing_panel = workspace.panel::<P>(cx);
     match (disable_ai, existing_panel) {
@@ -896,7 +907,8 @@ async fn initialize_agent_panel(
         // functions so that we only register the actions once.
         //
         // Once we ship `assistant2` we can push this back down into `agent::agent_panel::init`.
-        if !cfg!(test) {
+        // kot: SPEC-01 REQ-01.2 — keep AgentPanel/InlineAssistant actions unregistered in quiet mode
+        if !cfg!(test) && kot_team::AGENT_CHAT_ENABLED {
             workspace
                 .register_action(agent_ui::AgentPanel::toggle_focus)
                 .register_action(agent_ui::AgentPanel::focus)

@@ -611,12 +611,15 @@ fn main() {
         let session = cx.foreground_executor().block_on(session);
 
         let telemetry = client.telemetry();
-        telemetry.start(
-            system_id.as_ref().map(|id| id.to_string()),
-            installation_id.as_ref().map(|id| id.to_string()),
-            session.id().to_owned(),
-            cx,
-        );
+        // kot: SPEC-01 REQ-01.3 — do not start Zed telemetry reporting
+        if kot_team::TELEMETRY_ENABLED {
+            telemetry.start(
+                system_id.as_ref().map(|id| id.to_string()),
+                installation_id.as_ref().map(|id| id.to_string()),
+                session.id().to_owned(),
+                cx,
+            );
+        }
         cx.subscribe(&user_store, {
             let telemetry = telemetry.clone();
             move |_, evt: &client::user::Event, cx| match evt {
@@ -668,7 +671,10 @@ fn main() {
         AppState::set_global(app_state.clone(), cx);
 
         watcher_debug::init(app_state.clone(), cx);
-        auto_update::init(client.clone(), cx);
+        // kot: SPEC-09 — skip upstream Zed auto-updater until kot_update replaces it
+        if kot_team::UPSTREAM_AUTO_UPDATE_ENABLED {
+            auto_update::init(client.clone(), cx);
+        }
         dap_adapters::init(cx);
         auto_update_ui::init(cx);
         reliability::init(client.clone(), app_state.workspace_store.clone(), cx);
@@ -857,7 +863,10 @@ fn main() {
             setting = "keymap",
             value = BaseKeymap::get_global(cx).to_string()
         );
-        telemetry.flush_events().detach();
+        if kot_team::TELEMETRY_ENABLED {
+            // kot: SPEC-01 REQ-01.3 — never flush telemetry on startup
+            telemetry.flush_events().detach();
+        }
 
         let fs = app_state.fs.clone();
         load_user_themes_in_background(fs.clone(), cx);
@@ -890,11 +899,14 @@ fn main() {
 
         cx.activate(true);
 
-        cx.spawn({
-            let client = app_state.client.clone();
-            async move |cx| authenticate(client, cx).await
-        })
-        .detach_and_log_err(cx);
+        // kot: SPEC-01 REQ-01.3 — never sign into or connect to zed.dev cloud
+        if kot_team::ZED_CLOUD_ENABLED {
+            cx.spawn({
+                let client = app_state.client.clone();
+                async move |cx| authenticate(client, cx).await
+            })
+            .detach_and_log_err(cx);
+        }
 
         let urls: Vec<_> = args
             .paths_or_urls

@@ -18,10 +18,7 @@ use gpui::{
     Task, ThermalState, WindowAppearance, WindowKind, WindowParams, WindowingRequest,
     popup::PopupNotSupportedError,
 };
-use gpui_apple::{
-    keychain,
-    process_info::{self, ProcessInfoObserver},
-};
+use gpui_apple::process_info::{self, ProcessInfoObserver}; // kot: keychain unused; secrets kept in memory
 use gpui_util::{ResultExt, new_std_command};
 use itertools::Itertools;
 use objc2::{
@@ -1271,12 +1268,12 @@ impl Platform for MacPlatform {
         }
     }
 
+    // kot: SPEC-01 REQ-01.4 — keep macOS credentials strictly in memory; never call Keychain.
     fn write_credentials(&self, url: &str, username: &str, password: &[u8]) -> Task<Result<()>> {
-        let url = url.to_string();
-        let username = username.to_string();
-        let password = password.to_vec();
-        self.background_executor()
-            .spawn(async move { Ok(keychain::write_credentials(&url, &username, &password)?) })
+        kot_in_memory_credentials()
+            .lock()
+            .insert(url.to_string(), (username.to_string(), password.to_vec()));
+        Task::ready(Ok(()))
     }
 
     fn write_credentials_if_not_exists(
@@ -1285,27 +1282,32 @@ impl Platform for MacPlatform {
         username: &str,
         password: &[u8],
     ) -> Task<Result<bool>> {
-        let url = url.to_string();
-        let username = username.to_string();
-        let password = password.to_vec();
-        self.background_executor().spawn(async move {
-            Ok(keychain::write_credentials_if_not_exists(
-                &url, &username, &password,
-            )?)
-        })
+        let mut store = kot_in_memory_credentials().lock();
+        if store.contains_key(url) {
+            return Task::ready(Ok(false));
+        }
+        store.insert(url.to_string(), (username.to_string(), password.to_vec()));
+        Task::ready(Ok(true))
     }
 
     fn read_credentials(&self, url: &str) -> Task<Result<Option<(String, Vec<u8>)>>> {
-        let url = url.to_string();
-        self.background_executor()
-            .spawn(async move { Ok(keychain::read_credentials(&url)?) })
+        let value = kot_in_memory_credentials().lock().get(url).cloned();
+        Task::ready(Ok(value))
     }
 
     fn delete_credentials(&self, url: &str) -> Task<Result<()>> {
-        let url = url.to_string();
-        self.background_executor()
-            .spawn(async move { Ok(keychain::delete_credentials(&url)?) })
+        kot_in_memory_credentials().lock().remove(url);
+        Task::ready(Ok(()))
     }
+}
+
+// kot: process-scoped in-memory credential store replacing macOS Keychain.
+fn kot_in_memory_credentials()
+-> &'static Mutex<std::collections::HashMap<String, (String, Vec<u8>)>> {
+    static STORE: std::sync::LazyLock<
+        Mutex<std::collections::HashMap<String, (String, Vec<u8>)>>,
+    > = std::sync::LazyLock::new(Default::default);
+    &STORE
 }
 
 unsafe fn path_from_objc(path: *mut AnyObject) -> PathBuf {

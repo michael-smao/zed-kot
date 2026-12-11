@@ -199,16 +199,18 @@ impl ReleaseChannel {
 
     /// Returns whether we want to poll for updates for this [`ReleaseChannel`]
     pub fn poll_for_updates(&self) -> bool {
-        !matches!(self, ReleaseChannel::Dev)
+        // kot: upstream Zed auto-updater disabled until SPEC-09 kot_update replaces it
+        false
     }
 
     /// Returns the display name for this [`ReleaseChannel`].
     pub fn display_name(&self) -> &'static str {
+        // kot: zed-kot branding
         match self {
-            ReleaseChannel::Dev => "Zed Dev",
-            ReleaseChannel::Nightly => "Zed Nightly",
-            ReleaseChannel::Preview => "Zed Preview",
-            ReleaseChannel::Stable => "Zed",
+            ReleaseChannel::Dev => "zed-kot Dev",
+            ReleaseChannel::Nightly => "zed-kot Nightly",
+            ReleaseChannel::Preview => "zed-kot Preview",
+            ReleaseChannel::Stable => "zed-kot",
         }
     }
 
@@ -227,19 +229,20 @@ impl ReleaseChannel {
         if cfg!(target_os = "windows") {
             // Must match the AppUserModelID on the Windows installer's shortcuts.
             match self {
-                ReleaseChannel::Dev => "ZedIndustries.Zed.Dev",
-                ReleaseChannel::Nightly => "ZedIndustries.Zed.Nightly",
-                ReleaseChannel::Preview => "ZedIndustries.Zed.Preview",
-                ReleaseChannel::Stable => "ZedIndustries.Zed",
+                ReleaseChannel::Dev => "ZedKot.Dev",
+                ReleaseChannel::Nightly => "ZedKot.Nightly",
+                ReleaseChannel::Preview => "ZedKot.Preview",
+                ReleaseChannel::Stable => "ZedKot",
             }
         } else {
             // Used as the Wayland application ID and X11 WM_CLASS.
             // Must also match the macOS bundle identifier.
+            // kot: zed-kot macOS bundle identifier
             match self {
-                ReleaseChannel::Dev => "dev.zed.Zed-Dev",
-                ReleaseChannel::Nightly => "dev.zed.Zed-Nightly",
-                ReleaseChannel::Preview => "dev.zed.Zed-Preview",
-                ReleaseChannel::Stable => "dev.zed.Zed",
+                ReleaseChannel::Dev => "com.zed-kot.app.dev",
+                ReleaseChannel::Nightly => "com.zed-kot.app.nightly",
+                ReleaseChannel::Preview => "com.zed-kot.app.preview",
+                ReleaseChannel::Stable => "com.zed-kot.app",
             }
         }
     }

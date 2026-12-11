@@ -97,6 +97,10 @@ pub static MINIDUMP_ENDPOINT: LazyLock<Option<String>> = LazyLock::new(|| {
 });
 
 pub fn should_install_crash_handler(channel: ReleaseChannel) -> bool {
+    // kot: SPEC-01 REQ-01.3 — never upload crash reports to Zed servers
+    if !kot_team::TELEMETRY_ENABLED {
+        return false;
+    }
     matches!(
         env::var("ZED_GENERATE_MINIDUMPS").as_deref(),
         Ok("true" | "1")
@@ -665,6 +669,11 @@ impl Telemetry {
     }
 
     pub async fn flush_events_inner(self: &Arc<Self>) -> Result<()> {
+        // kot: SPEC-01 REQ-01.3 — never flush telemetry events over the network
+        if !kot_team::TELEMETRY_ENABLED && !cfg!(test) {
+            self.state.lock().events_queue.clear();
+            return Ok(());
+        }
         let (json_bytes, request_body) = {
             let mut state = self.state.lock();
             state.first_event_date_time = None;
@@ -1069,7 +1078,11 @@ mod tests {
 
     fn init_test(cx: &mut TestAppContext) {
         cx.update(|cx| {
-            let settings_store = SettingsStore::test(cx);
+            let mut settings_store = SettingsStore::test(cx);
+            // kot: default.json disables telemetry; opt in explicitly for upstream telemetry unit tests
+            settings_store
+                .set_user_settings(r#"{"telemetry": {"metrics": true}}"#, cx)
+                .unwrap();
             cx.set_global(settings_store);
         });
     }

@@ -8,4 +8,4 @@ if ! xcrun -f metal >/dev/null 2>&1; then
   EXTRA_FEATURES+=(--features runtime_shaders)
 fi
 
-exec cargo run -p zed "${EXTRA_FEATURES[@]}" -- "$@"
+exec cargo run -p zed --bin zed-kot "${EXTRA_FEATURES[@]}" -- "$@"

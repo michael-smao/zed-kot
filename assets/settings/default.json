@@ -24,7 +24,8 @@
   // 7. "Emacs"
   // 8. "Cursor"
   // 9. "None"
-  "base_keymap": "Zed",
+  // kot: default to JetBrains keymap (SPEC-02 REQ-02.2)
+  "base_keymap": "JetBrains",
   // The name of a font to use for rendering text in the editor
   // ".ZedMono" currently aliases to Lilex
   // but this may change in the future.
@@ -629,13 +630,14 @@
     // Whether to show the project host and name in the titlebar.
     "show_project_items": true,
     // Whether to show onboarding banners in the titlebar.
-    "show_onboarding_banner": true,
+    // kot: hide Zed cloud onboarding/user/sign-in chrome (SPEC-01 REQ-01.3)
+    "show_onboarding_banner": false,
     // Whether to show user picture in the titlebar.
-    "show_user_picture": true,
+    "show_user_picture": false,
     // Whether to show the user menu in the titlebar.
-    "show_user_menu": true,
+    "show_user_menu": false,
     // Whether to show the sign in button in the titlebar.
-    "show_sign_in": true,
+    "show_sign_in": false,
     // Whether to show the menus in the titlebar.
     "show_menus": false,
     // Whether to open the menus in the titlebar on hover.
@@ -1078,8 +1080,8 @@
     "multi_buffer_hide_symbols": false,
   },
   "collaboration_panel": {
-    // Whether to show the collaboration panel button in the status bar.
-    "button": true,
+    // kot: hide Zed cloud collaboration panel button (SPEC-01 REQ-01.3)
+    "button": false,
     // Where to dock the collaboration panel. Can be 'left' or 'right'.
     "dock": "right",
     // Default width of the collaboration panel.
@@ -1179,10 +1181,10 @@
     // Whether to include project rules files (AGENTS.md, CLAUDE.md, .rules, etc.)
     // in the prompt when generating git commit messages.
     "commit_message_include_project_rules": true,
-    // Whether the agent is enabled.
-    "enabled": true,
+    // kot: quiet mode — disable built-in AI agent panel (SPEC-01 REQ-01.2)
+    "enabled": false,
     // Whether to show the agent panel button in the status bar.
-    "button": true,
+    "button": false,
     // Where to dock the agent panel. Can be 'left', 'right' or 'bottom'.
     "dock": "left",
     // Whether the agent panel should use flexible (proportional) sizing when docked
@@ -1665,7 +1667,8 @@
   //   "modifications_if_available" — same, but falls back to formatting the whole
   //     buffer when range formatting cannot be used
   // Keep in mind, if the autosave with delay is enabled, format_on_save will be ignored
-  "format_on_save": "off",
+  // kot: team-managed format on save (SPEC-08 REQ-08.1)
+  "format_on_save": "on",
   // How to perform a buffer format. This setting can take multiple values:
   //
   // 1. Default. Format files using Zed's Prettier integration (if applicable),
@@ -1730,12 +1733,12 @@
   //
   // Default: true
   "word_diff_enabled": true,
-  // Control what info is collected by Zed.
+  // kot: disable Zed telemetry & upstream auto-update (SPEC-01 REQ-01.3, SPEC-09)
   "telemetry": {
     // Send debug info like crash reports.
-    "diagnostics": true,
+    "diagnostics": false,
     // Send anonymized usage data like what languages you're using Zed with.
-    "metrics": true,
+    "metrics": false,
     // Allow sending requests to Anthropic models that cannot be offered with
     // Zero Data Retention
     "anthropic_retention": false,
@@ -1746,7 +1749,7 @@
   "disable_ai": false,
   // Automatically update Zed. This setting may be ignored on Linux if
   // installed through a package manager.
-  "auto_update": true,
+  "auto_update": false,
   // How to render LSP `textDocument/documentColor` colors in the editor.
   //
   // Possible values:
@@ -1970,8 +1973,8 @@
   "edit_predictions": {
     // Whether to show the edit prediction button in the status bar.
     "button": true,
-    // Which edit prediction provider to use.
-    "provider": "zed",
+    // kot: local Ollama tab completion on loopback port 11535 (SPEC-04)
+    "provider": "ollama",
     // Disable edit predictions for files matching these glob patterns.
     //
     // Use `"..."` to add patterns without repeating Zed's defaults. In project
@@ -2026,9 +2029,10 @@
       "max_tokens": 150,
       "prediction_debounce": 150,
     },
+    // kot: default to managed loopback Ollama + qwen2.5-coder:1.5b-base (SPEC-04)
     "ollama": {
-      "api_url": "http://localhost:11434",
-      "model": "qwen2.5-coder:7b-base",
+      "api_url": "http://127.0.0.1:11535",
+      "model": "qwen2.5-coder:1.5b-base",
       "prompt_format": "infer",
       "max_output_tokens": 64,
       "prediction_debounce": 0,

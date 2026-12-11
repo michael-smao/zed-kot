@@ -539,6 +539,14 @@ pub struct TelemetrySettings {
 
 impl settings::Settings for TelemetrySettings {
     fn from_settings(content: &SettingsContent) -> Self {
+        // kot: SPEC-01 REQ-01.3 — hard-disable Zed telemetry in zed-kot
+        if !kot_team::TELEMETRY_ENABLED && !cfg!(test) {
+            return Self {
+                diagnostics: false,
+                metrics: false,
+                anthropic_retention: false,
+            };
+        }
         let telemetry = content.telemetry.as_ref().unwrap();
         Self {
             diagnostics: telemetry.diagnostics.unwrap(),

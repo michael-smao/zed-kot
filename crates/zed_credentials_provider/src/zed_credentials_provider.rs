@@ -40,6 +40,11 @@ pub fn global(cx: &App) -> Arc<dyn CredentialsProvider> {
 }
 
 fn new(cx: &App) -> Arc<dyn CredentialsProvider> {
+    // kot: SPEC-01 REQ-01.4 — keep secrets strictly in memory; never touch macOS Keychain or plaintext files
+    if kot_team::SECRETS_IN_MEMORY {
+        return Arc::new(kot_team::InMemoryCredentialsProvider::new());
+    }
+
     let use_development_provider = match ReleaseChannel::try_global(cx) {
         Some(ReleaseChannel::Dev) => {
             // In development we default to using the development
