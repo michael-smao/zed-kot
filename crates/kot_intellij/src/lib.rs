@@ -69,11 +69,11 @@ pub fn init(cx: &mut App) {
                     if has_debug_session {
                         window.dispatch_action(Box::new(debugger_ui::StepInto), cx);
                     } else {
-                        window.dispatch_action(Box::new(editor::actions::GoToHunk), cx);
+                        window.dispatch_action(Box::new(kot_change_review::NextChange), cx);
                     }
                 })
                 .register_action(|_workspace, _: &PreviousChange, window, cx| {
-                    window.dispatch_action(Box::new(editor::actions::GoToPreviousHunk), cx);
+                    window.dispatch_action(Box::new(kot_change_review::PreviousChange), cx);
                 });
         },
     )

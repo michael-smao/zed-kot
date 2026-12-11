@@ -764,6 +764,8 @@ fn main() {
         project_bookmarks::init(cx);
         project_symbols::init(cx);
         kot_intellij::init(cx); // kot: SPEC-02 Search Everywhere, Go to Class/Symbol, contextual F7
+        kot_change_review::init(cx); // kot: SPEC-03 Inline Change Review & Claude Code hooks
+        kot_completion::init(app_state.client.http_client(), cx); // kot: SPEC-04 Local Ollama Tab Completion
         project_panel::init(cx);
         outline_panel::init(cx);
         tasks_ui::init(cx);

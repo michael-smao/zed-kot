@@ -9527,6 +9527,55 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 
 [[package]]
+name = "kot_change_review"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "buffer_diff",
+ "collections",
+ "editor",
+ "gpui",
+ "kot_team",
+ "language",
+ "menu",
+ "multi_buffer",
+ "parking_lot",
+ "project",
+ "serde",
+ "serde_json",
+ "theme",
+ "ui",
+ "util",
+ "workspace",
+]
+
+[[package]]
+name = "kot_completion"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "chrono",
+ "edit_prediction_types",
+ "editor",
+ "futures 0.3.34",
+ "gpui",
+ "http_client",
+ "icons",
+ "kot_team",
+ "language",
+ "menu",
+ "parking_lot",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "smol",
+ "theme",
+ "ui",
+ "util",
+ "workspace",
+]
+
+[[package]]
 name = "kot_intellij"
 version = "0.1.0"
 dependencies = [
@@ -9538,6 +9587,7 @@ dependencies = [
  "fuzzy",
  "fuzzy_nucleo",
  "gpui",
+ "kot_change_review",
  "kot_team",
  "language",
  "ordered-float 5.5.0",
@@ -22845,6 +22895,8 @@ dependencies = [
  "journal",
  "json_schema_store",
  "keymap_editor",
+ "kot_change_review",
+ "kot_completion",
  "kot_intellij",
  "kot_team",
  "language",

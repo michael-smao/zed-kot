@@ -145,6 +145,12 @@
       "cmd-alt-o": "kot_intellij::GoToSymbol", // JetBrains: Go to Symbol (supports Class.member)
       "cmd-o": "kot_intellij::GoToClass", // JetBrains: Go to Class
       "cmd-9": "git_graph::Open", // JetBrains: Git Log / History
+      // kot: SPEC-03 change review shortcuts (Cmd+Y approve, Cmd+Shift+Y approve file, Cmd+Alt+N request)
+      "cmd-y": "kot_change_review::ApproveChange",
+      "cmd-shift-y": "kot_change_review::ApproveFile",
+      "cmd-alt-n": "kot_change_review::RequestChange",
+      "ctrl-alt-f7": "kot_change_review::NextFile",
+      "ctrl-alt-shift-f7": "kot_change_review::PreviousFile",
       "cmd-1": "project_panel::ToggleFocus",
       "cmd-5": "debug_panel::ToggleFocus",
       "cmd-6": "diagnostics::Deploy",

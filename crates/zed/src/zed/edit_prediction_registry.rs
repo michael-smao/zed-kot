@@ -118,12 +118,10 @@ fn edit_prediction_provider_config_for_settings(cx: &App) -> Option<EditPredicti
             Some(EditPredictionProviderConfig::Zed(EditPredictionModel::Zeta))
         }
         EditPredictionProvider::Codestral => Some(EditPredictionProviderConfig::Codestral),
-        EditPredictionProvider::Ollama | EditPredictionProvider::OpenAiCompatibleApi => {
-            let custom_settings = if provider == EditPredictionProvider::Ollama {
-                settings.ollama.as_ref()?
-            } else {
-                settings.open_ai_compatible_api.as_ref()?
-            };
+        // kot: SPEC-04 route Ollama edit predictions through kot_completion (KV read-ahead, NEVER_SHARE, usage stats)
+        EditPredictionProvider::Ollama => Some(EditPredictionProviderConfig::KotOllama),
+        EditPredictionProvider::OpenAiCompatibleApi => {
+            let custom_settings = settings.open_ai_compatible_api.as_ref()?;
 
             let mut format = custom_settings.prompt_format;
             if format == EditPredictionPromptFormat::Infer {
@@ -158,6 +156,7 @@ fn edit_prediction_provider_config_for_settings(cx: &App) -> Option<EditPredicti
 enum EditPredictionProviderConfig {
     Copilot,
     Codestral,
+    KotOllama, // kot: SPEC-04 local Ollama tab completion delegate
     Zed(EditPredictionModel),
 }
 
@@ -166,6 +165,7 @@ impl EditPredictionProviderConfig {
         match self {
             EditPredictionProviderConfig::Copilot => "Copilot",
             EditPredictionProviderConfig::Codestral => "Codestral",
+            EditPredictionProviderConfig::KotOllama => "Local Ollama",
             EditPredictionProviderConfig::Zed(model) => match model {
                 EditPredictionModel::Zeta => "Zeta",
                 EditPredictionModel::Fim { .. } => "FIM",
@@ -249,6 +249,11 @@ fn assign_edit_prediction_provider(
         Some(EditPredictionProviderConfig::Codestral) => {
             let http_client = client.http_client();
             let provider = cx.new(|_| CodestralEditPredictionDelegate::new(http_client));
+            editor.set_edit_prediction_provider(Some(provider), trigger, window, cx);
+        }
+        // kot: SPEC-04 attach local Ollama FIM + read-ahead + NEVER_SHARE delegate
+        Some(EditPredictionProviderConfig::KotOllama) => {
+            let provider = cx.new(|_| kot_completion::KotEditPredictionDelegate::new());
             editor.set_edit_prediction_provider(Some(provider), trigger, window, cx);
         }
         Some(EditPredictionProviderConfig::Zed(model)) => {

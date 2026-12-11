@@ -121,6 +121,8 @@ members = [
     "crates/journal",
     "crates/json_schema_store",
     "crates/keymap_editor",
+    "crates/kot_change_review", # kot: inline change review & Claude Code attribution
+    "crates/kot_completion", # kot: local Ollama tab completion, read-ahead & usage stats
     "crates/kot_intellij", # kot: IntelliJ Search Everywhere, Go to Class/Symbol, contextual F7
     "crates/kot_team", # kot: team defaults, quiet-mode policies, in-memory secrets
     "crates/language",
@@ -402,6 +404,8 @@ install_cli = { path = "crates/install_cli" }
 journal = { path = "crates/journal" }
 json_schema_store = { path = "crates/json_schema_store" }
 keymap_editor = { path = "crates/keymap_editor" }
+kot_change_review = { path = "crates/kot_change_review" } # kot:
+kot_completion = { path = "crates/kot_completion" } # kot:
 kot_intellij = { path = "crates/kot_intellij" } # kot:
 kot_team = { path = "crates/kot_team" } # kot:
 language = { path = "crates/language" }
