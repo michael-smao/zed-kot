@@ -6,10 +6,11 @@
   // - "system": Use the theme that corresponds to the system's appearance
   // - "light": Use the theme indicated by the "light" field
   // - "dark": Use the theme indicated by the "dark" field
+  // kot: default to IntelliJ Islands Dark/Light theme (SPEC-02 REQ-02.1)
   "theme": {
-    "mode": "system",
-    "light": "One Light",
-    "dark": "One Dark",
+    "mode": "dark",
+    "light": "IntelliJ Islands Light",
+    "dark": "IntelliJ Islands Dark",
   },
   "icon_theme": "Zed (Default)",
   // The name of a base set of key bindings to use.
@@ -1018,8 +1019,8 @@
     "button": true,
     // Default width of the outline panel.
     "default_width": 300,
-    // Where to dock the outline panel. Can be 'left' or 'right'.
-    "dock": "right",
+    // kot: IntelliJ Structure tool window docks on the left stripe (SPEC-02 REQ-02.1)
+    "dock": "left",
     // Whether to show file icons in the outline panel.
     "file_icons": true,
     // What to show for directories in the outline panel.
@@ -1096,8 +1097,8 @@
     "date_style": "relative",
     // Whether to show the git panel button in the status bar.
     "button": true,
-    // Where to dock the git panel. Can be 'left' or 'right'.
-    "dock": "right",
+    // kot: IntelliJ Commit tool window docks on the left stripe with file icons (SPEC-02 REQ-02.1)
+    "dock": "left",
     // Default width of the git panel.
     "default_width": 360,
     // Style of the git status indicator in the panel.
@@ -1108,7 +1109,7 @@
     // Whether to show file icons in the git panel.
     //
     // Default: false
-    "file_icons": false,
+    "file_icons": true,
     // What to show for directories in the git panel.
     //
     // 1. A folder icon:
@@ -1816,6 +1817,8 @@
     "**/Thumbs.db",
     "**/.classpath",
     "**/.settings",
+    // kot: exclude Claude Code worktrees from main checkout tree & search (SPEC-06 REQ-06.3)
+    "**/.claude/worktrees",
   ],
   // Files or globs of files that will be included by Zed, even when ignored by git. This is useful
   // for files that are not tracked by git, but are still important to your project. Note that globs
@@ -2789,12 +2792,9 @@
     "allowed": false,
     // Forces Prettier integration to use a specific parser name when formatting files with the language.
     "plugins": [],
-    // Default Prettier options, in the format as in package.json section for Prettier.
-    // If project installs Prettier via its package.json, these options will be ignored.
-    // "trailingComma": "es5",
-    // "tabWidth": 4,
-    // "semi": false,
-    // "singleQuote": true
+    // kot: team-locked 4-space non-tab Prettier defaults (SPEC-08 REQ-08.1)
+    "tabWidth": 4,
+    "useTabs": false,
     // Forces Prettier integration to use a specific parser name when formatting files with the language
     // when set to a non-empty string.
     "parser": "",
@@ -2805,17 +2805,20 @@
   },
   // LSP Specific settings.
   "lsp": {
-    // Specify the LSP name as a key here.
-    // "rust-analyzer": {
-    //     // A special flag for rust-analyzer integration, to use server-provided tasks
-    //     enable_lsp_tasks": true,
-    //     // These initialization options are merged into Zed's defaults
-    //     "initialization_options": {
-    //         "check": {
-    //             "command": "clippy" // rust-analyzer.check.command (default: "check")
-    //         }
-    //     }
-    // }
+    // kot: BasedPyright team defaults — standard type checking, noisy inlay hints off (SPEC-08 REQ-08.2)
+    "basedpyright": {
+      "settings": {
+        "basedpyright.analysis": {
+          "typeCheckingMode": "standard",
+          "inlayHints": {
+            "variableTypes": false,
+            "callArgumentNames": false,
+            "functionReturnTypes": false,
+            "genericTypes": false,
+          },
+        },
+      },
+    },
   },
   // DAP Specific settings.
   "dap": {

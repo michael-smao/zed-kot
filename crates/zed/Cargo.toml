@@ -151,6 +151,7 @@ install_cli.workspace = true
 journal.workspace = true
 json_schema_store.workspace = true
 keymap_editor.workspace = true
+kot_intellij.workspace = true # kot:
 kot_team.workspace = true # kot:
 language.workspace = true
 language_extension.workspace = true

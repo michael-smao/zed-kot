@@ -121,6 +121,7 @@ members = [
     "crates/journal",
     "crates/json_schema_store",
     "crates/keymap_editor",
+    "crates/kot_intellij", # kot: IntelliJ Search Everywhere, Go to Class/Symbol, contextual F7
     "crates/kot_team", # kot: team defaults, quiet-mode policies, in-memory secrets
     "crates/language",
     "crates/language_core",
@@ -401,6 +402,7 @@ install_cli = { path = "crates/install_cli" }
 journal = { path = "crates/journal" }
 json_schema_store = { path = "crates/json_schema_store" }
 keymap_editor = { path = "crates/keymap_editor" }
+kot_intellij = { path = "crates/kot_intellij" } # kot:
 kot_team = { path = "crates/kot_team" } # kot:
 language = { path = "crates/language" }
 language_core = { path = "crates/language_core" }

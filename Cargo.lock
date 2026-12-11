@@ -9527,6 +9527,35 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
 
 [[package]]
+name = "kot_intellij"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "command_palette_hooks",
+ "debugger_ui",
+ "editor",
+ "futures 0.3.34",
+ "fuzzy",
+ "fuzzy_nucleo",
+ "gpui",
+ "kot_team",
+ "language",
+ "ordered-float 5.5.0",
+ "picker",
+ "picker_preview",
+ "project",
+ "serde_json",
+ "settings",
+ "smol",
+ "theme",
+ "theme_settings",
+ "ui",
+ "util",
+ "workspace",
+ "worktree",
+]
+
+[[package]]
 name = "kot_team"
 version = "0.1.0"
 dependencies = [
@@ -22816,6 +22845,7 @@ dependencies = [
  "journal",
  "json_schema_store",
  "keymap_editor",
+ "kot_intellij",
  "kot_team",
  "language",
  "language_extension",

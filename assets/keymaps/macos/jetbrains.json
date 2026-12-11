@@ -15,7 +15,9 @@
       "cmd-~": "git::Branch",
       "ctrl-f2": "debugger::Stop",
       "f6": "debugger::Pause",
-      "f7": "debugger::StepInto",
+      // kot: contextual F7/Shift+F7 — StepInto when debugging, Next/Prev Change otherwise (SPEC-02 REQ-02.2)
+      "f7": "kot_intellij::StepIntoOrNextChange",
+      "shift-f7": "kot_intellij::PreviousChange",
       "f8": "debugger::StepOver",
       "shift-f8": "debugger::StepOut",
       "f9": "debugger::Continue",
@@ -138,9 +140,11 @@
       "cmd-shift-n": "file_finder::Toggle",
       "cmd-n": "project_symbols::Toggle",
       "cmd-shift-a": "command_palette::Toggle",
-      "shift shift": "command_palette::Toggle",
-      "cmd-alt-o": "project_symbols::Toggle", // JetBrains: Go to Symbol
-      "cmd-o": "project_symbols::Toggle", // JetBrains: Go to Class
+      // kot: SPEC-02 IntelliJ Search Everywhere, Go to Class, Go to Symbol, and Git History
+      "shift shift": "kot_intellij::SearchEverywhere",
+      "cmd-alt-o": "kot_intellij::GoToSymbol", // JetBrains: Go to Symbol (supports Class.member)
+      "cmd-o": "kot_intellij::GoToClass", // JetBrains: Go to Class
+      "cmd-9": "git_graph::Open", // JetBrains: Git Log / History
       "cmd-1": "project_panel::ToggleFocus",
       "cmd-5": "debug_panel::ToggleFocus",
       "cmd-6": "diagnostics::Deploy",
@@ -158,7 +162,8 @@
       "cmd-6": "diagnostics::Deploy",
       "cmd-7": "outline_panel::ToggleFocus",
       "cmd-8": null, // Services (bottom dock)
-      "cmd-9": null, // Git History (bottom dock)
+      // kot: Cmd+9 opens Git History (git_graph::Open)
+      "cmd-9": "git_graph::Open",
       "cmd-0": "git_panel::ToggleFocus",
     },
   },
@@ -241,6 +246,14 @@
     "bindings": {
       "ctrl-alt-h": "call_hierarchy::ToggleDirection",
       "cmd-k": null,
+    },
+  },
+  // kot: Tab / Shift+Tab switch tabs inside IntelliJ Search Everywhere (SPEC-02 REQ-02.3)
+  {
+    "context": "SearchEverywhere",
+    "bindings": {
+      "tab": "kot_intellij::NextTab",
+      "shift-tab": "kot_intellij::PrevTab",
     },
   },
 ]
