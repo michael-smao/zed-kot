@@ -2,6 +2,15 @@
 
 All notable changes to `zed-kot` are documented in this file.
 
+## [0.1.2] - 2026-12-11
+
+### Complete Sign-In, Agent & Collaboration Lockdown
+
+- Hard-blocked `Client::sign_in` and `Client::sign_in_with_optional_connect` in `crates/client` and unregistered Zed cloud `SignIn`/`SignOut`/`Reconnect` actions.
+- Permanently hid the title-bar **Sign In** button and **Panel Layout (Agent)** submenu in `crates/title_bar`.
+- Removed the **AI** (Zed Agent / External Agents / cloud models) and **Collaboration** pages from Settings UI (`crates/settings_ui`).
+- Skipped `agent_ui::init` and `collab_ui::init` in `crates/zed/src/main.rs` so no built-in agent, inline assistant, ACP agent registry, or collab commands exist in quiet mode.
+
 ## [0.1.1] - 2026-12-11
 
 ### Privacy & Quiet-Mode Hardening

@@ -75,8 +75,7 @@ pub(crate) fn settings_data(cx: &App) -> Vec<SettingsPage> {
         debugger_page(),
         terminal_page(),
         version_control_page(),
-        collaboration_page(),
-        ai_page(cx),
+        // kot: SPEC-01 REQ-01.2/01.3 — hide Collaboration and Zed AI / External Agents pages
         network_page(),
         developer_page(cx),
     ]
@@ -8998,6 +8997,7 @@ fn version_control_page() -> SettingsPage {
     }
 }
 
+#[allow(dead_code)] // kot: SPEC-01 REQ-01.3 — Zed Collaboration page hidden
 fn collaboration_page() -> SettingsPage {
     fn calls_section() -> [SettingsPageItem; 3] {
         [
@@ -9103,6 +9103,7 @@ fn collaboration_page() -> SettingsPage {
     }
 }
 
+#[allow(dead_code)] // kot: SPEC-01 REQ-01.2 — Zed AI / Agent / External Agents page hidden
 fn ai_page(cx: &App) -> SettingsPage {
     fn general_section() -> [SettingsPageItem; 8] {
         [

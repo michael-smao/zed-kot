@@ -160,6 +160,12 @@ impl Settings for ProxySettings {
 }
 
 pub fn init(client: &Arc<Client>, cx: &mut App) {
+    // kot: SPEC-01 REQ-01.3 — do not register Zed cloud SignIn/SignOut/Reconnect actions
+    #[cfg(not(test))]
+    if !kot_team::ZED_CLOUD_ENABLED {
+        let _ = (client, cx);
+        return;
+    }
     let client = Arc::downgrade(client);
     cx.on_action({
         let client = client.clone();
@@ -878,6 +884,11 @@ impl Client {
         try_provider: bool,
         cx: &AsyncApp,
     ) -> Result<Credentials> {
+        // kot: SPEC-01 REQ-01.3 — Zed cloud sign-in is permanently disabled in zed-kot
+        #[cfg(not(test))]
+        if !kot_team::ZED_CLOUD_ENABLED {
+            anyhow::bail!("Zed cloud sign-in is disabled in zed-kot");
+        }
         let is_reauthenticating = if self.status().borrow().is_signed_out() {
             self.set_status(Status::Authenticating, cx);
             false
@@ -1040,6 +1051,11 @@ impl Client {
         try_provider: bool,
         cx: &AsyncApp,
     ) -> Result<()> {
+        // kot: SPEC-01 REQ-01.3 — Zed cloud sign-in is permanently disabled in zed-kot
+        #[cfg(not(test))]
+        if !kot_team::ZED_CLOUD_ENABLED {
+            anyhow::bail!("Zed cloud sign-in is disabled in zed-kot");
+        }
         // Don't try to sign in again if we're already connected to Collab, as it will temporarily disconnect us.
         if self.status().borrow().is_connected() {
             return Ok(());
