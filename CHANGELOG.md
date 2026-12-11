@@ -2,6 +2,12 @@
 
 All notable changes to `zed-kot` are documented in this file.
 
+## [0.1.5] - 2026-12-11
+
+### Window Title Bar Fix
+
+- Restored `title_bar::init(cx)` directly in `crates/zed/src/main.rs` (previously only invoked indirectly via `collab_ui::init`), fixing macOS traffic light buttons overlapping the top-left of the Project panel while keeping Zed Collaboration, Sign-In, and Agent layout chrome disabled.
+
 ## [0.1.4] - 2026-12-11
 
 ### Typography & Quiet UX Polish

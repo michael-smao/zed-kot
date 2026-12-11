@@ -196,7 +196,8 @@ fn apply_title_bar_visibility(
 /// Hides or shows the panel layout actions in the command palette based on
 /// whether AI is currently disabled.
 fn update_layout_action_filter(cx: &mut App) {
-    let disable_ai = project::DisableAiSettings::get_global(cx).disable_ai;
+    // kot: SPEC-01 REQ-01.2 — keep Agentic/Classic layout actions hidden in quiet mode
+    let disable_ai = true || project::DisableAiSettings::get_global(cx).disable_ai;
     let layout_actions = [
         TypeId::of::<UseClassicLayout>(),
         TypeId::of::<UseAgenticLayout>(),

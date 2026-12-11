@@ -810,9 +810,11 @@ fn main() {
         language_tools::init(cx);
         call::init(app_state.client.clone(), app_state.user_store.clone(), cx);
         notifications::init(app_state.client.clone(), app_state.user_store.clone(), cx);
-        // kot: SPEC-01 REQ-01.3 — do not initialize Zed cloud collaboration UI
+        // kot: SPEC-01 REQ-01.3 — initialize window title bar directly while skipping Zed cloud collab_ui
         if kot_team::ZED_CLOUD_ENABLED {
             collab_ui::init(&app_state, cx);
+        } else {
+            title_bar::init(cx);
         }
         git_ui::init(cx);
         feedback::init(cx);
