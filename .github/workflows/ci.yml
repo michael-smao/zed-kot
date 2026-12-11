@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts-and-assets:
+    name: Shell scripts, Anydeck extension & metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell script syntax
+        run: |
+          for f in .zed-kot/*.sh; do
+            sh -n "$f"
+          done
+      - name: Check Python scripts & Anydeck extension
+        run: |
+          python3 -m py_compile .zed-kot/release-check/run.py
+          find .zed-kot/anydeck -name '*.py' -exec python3 -m py_compile {} +
+          python3 -c "import json; m = json.load(open('.zed-kot/anydeck/manifest.json')); assert m['id'] == 'com.zed-kot.anydeck'"
+      - name: Validate themes & JetBrains macOS keymap JSON
+        run: |
+          python3 -c "import json; json.load(open('assets/themes/intellij_islands/intellij_islands.json'))"
+
+  kot-crates:
+    name: kot_* crate & settings tests (macOS arm64)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+      - uses: Swatinem/rust-cache@v2
+      - name: Run kot_* unit tests
+        run: |
+          cargo test \
+            -p kot_team \
+            -p kot_intellij \
+            -p kot_change_review \
+            -p kot_completion \
+            -p kot_anydeck \
+            -p kot_worktrees \
+            -p kot_python \
+            -p kot_update \
+            -p settings \
+            --lib

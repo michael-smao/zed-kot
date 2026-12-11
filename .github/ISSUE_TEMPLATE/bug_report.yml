@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a bug in zed-kot
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Press ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: zed-kot version & macOS version
+      placeholder: "e.g. zed-kot 0.1.0, macOS 15.x (Apple Silicon)"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste any relevant lines from `~/Library/Logs/zed-kot/zed-kot.log`.
+      render: text

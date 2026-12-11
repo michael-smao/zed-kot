@@ -21,6 +21,7 @@ use crate::{
     verify::verify_manifest_signature,
 };
 
+const INITIAL_CHECK_DELAY: Duration = Duration::from_secs(15);
 const POLL_INTERVAL: Duration = Duration::from_secs(60 * 60);
 
 #[derive(Debug, Clone, Default)]
@@ -79,6 +80,11 @@ fn current_app_bundle_path() -> Option<PathBuf> {
 }
 
 fn effective_manifest_url() -> (Option<String>, bool) {
+    if std::env::var("ZED_KOT_DISABLE_UPDATE_CHECK")
+        .is_ok_and(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+    {
+        return (None, false);
+    }
     if let Ok(override_url) = std::env::var("ZED_KOT_UPDATE_URL")
         && !override_url.trim().is_empty()
     {
@@ -127,6 +133,7 @@ pub fn init(http_client: Arc<dyn HttpClient>, cx: &mut App) {
     let (manifest_url, _) = effective_manifest_url();
     if manifest_url.is_some() {
         cx.spawn(async move |cx| {
+            smol::Timer::after(INITIAL_CHECK_DELAY).await;
             loop {
                 cx.update(spawn_update_check);
                 smol::Timer::after(POLL_INTERVAL).await;

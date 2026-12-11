@@ -85,7 +85,9 @@ pub const MANAGED_SETTINGS_JSON: &str = r#"{
 /// offline Ed25519 SPKI public keys (populated via `.zed-kot/sign-release.sh --new-key`).
 pub const KOT_UPDATE_MANIFEST_URL: &str =
     "https://github.com/michael-smao/zed-kot/releases/latest/download/latest.json";
-pub const KOT_UPDATE_PUBLIC_KEYS: &[&str] = &[];
+pub const KOT_UPDATE_PUBLIC_KEYS: &[&str] = &[
+    "MCowBQYDK2VwAyEAIm5Y3Q1i2lFqHPOpdlABlzpMwXSZ+BfFA7EIMOZFGWA=",
+];
 
 /// SPEC-06 REQ-06.2: Untracked git-ignored files copied into newly opened worktrees.
 pub const DEFAULT_WORKTREE_INCLUDE_FILES: &[&str] = &[

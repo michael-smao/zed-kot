@@ -114,6 +114,7 @@ def check_live_packaged_app(app: Path) -> None:
         env = os.environ.copy()
         env["HOME"] = str(fake_home)
         env["ZDOTDIR"] = str(fake_home)
+        env["ZED_KOT_DISABLE_UPDATE_CHECK"] = "1"
 
         stderr_log = tmp / "stderr.log"
         with open(stderr_log, "w") as err_f:

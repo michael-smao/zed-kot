@@ -1,20 +1,11 @@
 ## Summary
 
-What problem does this solve, how, and why does this change matter?
-Use "Closes #123" for each issue resolved.
-Include artifacts produced when testing: before/after screenshots, GIFs, videos, benchmarks.
+- Explain what changed and which spec (`SPEC-01`–`SPEC-10`) it affects.
 
-## Testing
+## Fork Hygiene Checklist
 
-Manually test your changes; report results, mention platforms if relevant.
-How can reviewers test this easily? Include setup and steps.
-
-## Self-review
-
-- [ ] I've reviewed my diff for quality, security, reliability, and performance.
-- [ ] UI changes follow the [checklist](https://zed.dev/docs/development/ui-checklist).
-- [ ] Tests cover the new or changed behavior.
-
-Release Notes:
-
-- N/A or Added/Fixed/Improved ...
+- [ ] New domain logic lives in `crates/kot_*`
+- [ ] Upstream crate edits are minimal and marked with `// kot:` (checked via `.zed-kot/kot-diff.sh`)
+- [ ] Zero cold-start external network calls, zero telemetry, zero Keychain usage
+- [ ] `cargo test -p kot_team -p kot_intellij -p kot_change_review -p kot_completion -p kot_anydeck -p kot_worktrees -p kot_python -p kot_update -p settings --lib` passes
+- [ ] Packaged-app `.zed-kot/release-check/run.py` passes (for release-impacting changes)

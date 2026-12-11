@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to `zed-kot` are documented in this file.
+
+## [0.1.0] - 2026-12-11
+
+Initial public release of `zed-kot` for macOS Apple Silicon (`aarch64-apple-darwin`), based on upstream Zed `v1.32.0`.
+
+### Highlights
+
+- **Quiet & private baseline (`SPEC-01`):** Independent branding (`com.zed-kot.app`, `~/.config/zed-kot`, `~/Library/Application Support/zed-kot`), built-in AI chat/agent/collab/telemetry disabled, zero cold-start external network calls, and process-local in-memory secrets (zero macOS Keychain prompts).
+- **IntelliJ look, feel & navigation (`SPEC-02`):** Custom **IntelliJ Islands Dark** & **Light** themes, default JetBrains keymap & tool-window docks, unified **Search Everywhere (`⇧⇧`)** 6-tab modal with preview split, **Go to Class (`⌘O`)**, **Go to Symbol (`⌥⌘O`)** with qualified `Class.member` lookup, **File Structure (`⌘F12`)**, Git History (`⌘9`), and contextual `F7` / `⇧F7`.
+- **Inline change review & Claude Code hooks (`SPEC-03`):** Close-hunk grouping (`<= 10` lines), quiet row tints, inline **Approve (`⌘Y`)** / **Request Change (`⌥⌘N`)** actions, `Approve File` (`⇧⌘Y`), floating status bar navigation, and opt-in **Connect Claude Code** hook installer (`~/.claude/settings.json`) attributing edits, staged/committed changes, and deletions.
+- **Local Ollama tab completion (`SPEC-04`):** Managed loopback Ollama (`127.0.0.1:11535`, pinned SHA-256, adopts existing `~/.vs-kot/tab-completion` downloads), Qwen2.5-Coder `1.5b-base` / `7b-base`, KV-aligned FIM prompts, chunked read-ahead, cross-file snippets, strict `NEVER_SHARE` secret filtering, and local-only usage stats.
+- **Anydeck keypad bridge (`SPEC-05`):** Per-window `0600` Unix socket under `~/.zed-kot/bridge/*.sock`, Protocol v1 JSON-RPC across all 18 actions + `format-project`, and bundled `zed-kot.anydeck-actionsource` extension.
+- **Git worktrees & `.env` seeding (`SPEC-06`):** Worktree switcher, `.claude/worktrees/<branch>` creator, `.git/info/exclude` protection, `.env`/`.dev.vars`/`CLAUDE.local.md`/`.worktreeinclude` seeder (skipping directories & venvs), and main-checkout isolation.
+- **Python environments & post-RC zsh activation (`SPEC-07`):** `pyvenv.cfg` discovery, per-folder local persistence (`~/.zed-kot/python-envs.json`), `Toolchain` activation for BasedPyright & Ruff, post-RC `ZDOTDIR` zsh activation beating `pyenv init`, and typed-in terminal session persistence.
+- **Team defaults, bundled tools & signed updates (`SPEC-08`, `SPEC-09`, `SPEC-10`):** Managed locked formatting settings (4 spaces, format on save, Prettier), bundled `darwin-arm64` Ruff/BasedPyright/Prettier/`vtsls`, offline Ed25519-signed self-updater (`kot_update`), macOS packaging + path stripping + `install.sh`, and automated packaged-app `release-check`.
