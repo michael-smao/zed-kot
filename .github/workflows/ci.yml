@@ -19,7 +19,11 @@ jobs:
       - name: Check shell script syntax
         run: |
           for f in .zed-kot/*.sh; do
-            sh -n "$f"
+            if head -n 1 "$f" | grep -q bash; then
+              bash -n "$f"
+            else
+              sh -n "$f"
+            fi
           done
       - name: Check Python scripts & Anydeck extension
         run: |
