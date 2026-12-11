@@ -2,6 +2,13 @@
 
 All notable changes to `zed-kot` are documented in this file.
 
+## [0.1.3] - 2026-12-11
+
+### IntelliJ Layout Defaults
+
+- Defaulted the Project file-tree panel (`project_panel.dock`) to the **left** side (matching IntelliJ IDEA) instead of upstream Zed's right-docked default.
+- Updated `initial_user_settings.json` so fresh installs start in **IntelliJ Islands Dark / Light** instead of upstream One Dark / Light.
+
 ## [0.1.2] - 2026-12-11
 
 ### Complete Sign-In, Agent & Collaboration Lockdown

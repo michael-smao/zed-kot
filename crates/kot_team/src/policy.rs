@@ -3,7 +3,7 @@
 use std::path::{Path, PathBuf};
 
 /// Semantic release number of the zed-kot fork.
-pub const KOT_VERSION: &str = "0.1.2";
+pub const KOT_VERSION: &str = "0.1.3";
 
 /// Programmatic application name (also used for `~/.config/zed-kot` and
 /// `~/Library/Application Support/zed-kot`).
