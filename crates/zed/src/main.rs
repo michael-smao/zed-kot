@@ -395,8 +395,9 @@ fn main() {
         KeyValueStore::from_app_db(&app_db),
     ));
 
-    let should_install_crash_handler =
-        client::telemetry::should_install_crash_handler(*release_channel::RELEASE_CHANNEL);
+    // kot: SPEC-01 REQ-01.3 — never install Zed crash report uploader
+    let should_install_crash_handler = kot_team::TELEMETRY_ENABLED
+        && client::telemetry::should_install_crash_handler(*release_channel::RELEASE_CHANNEL);
 
     let crash_handler = if should_install_crash_handler {
         Some(

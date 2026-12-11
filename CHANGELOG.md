@@ -2,6 +2,15 @@
 
 All notable changes to `zed-kot` are documented in this file.
 
+## [0.1.1] - 2026-12-11
+
+### Privacy & Quiet-Mode Hardening
+
+- Removed the upstream **anonymous usage data** and **crash reports** toggles from the onboarding page (`crates/onboarding`) and removed the **Privacy (Telemetry / Crash Diagnostics / Anthropic Retention)** and upstream **Auto Update** sections from the Settings UI (`crates/settings_ui`), making it impossible to enable Zed telemetry or crash uploads via the UI.
+- Removed the upstream **Agent Setup / Zed Sign-In** section from onboarding and disabled onboarding `SignIn` / `OpenAccount` handlers.
+- Rebranded onboarding headline to **Welcome to zed-kot**.
+- Hard-locked `Telemetry::metrics_enabled`, `Telemetry::diagnostics_enabled`, and crash-handler installation to `false` in `crates/client` and `crates/zed`.
+
 ## [0.1.0] - 2026-12-11
 
 Initial public release of `zed-kot` for macOS Apple Silicon (`aarch64-apple-darwin`), based on upstream Zed `v1.32.0`.

@@ -402,10 +402,20 @@ impl Telemetry {
     }
 
     pub fn metrics_enabled(self: &Arc<Self>) -> bool {
+        // kot: SPEC-01 REQ-01.3 — telemetry metrics are hard-disabled in zed-kot
+        #[cfg(not(test))]
+        if !kot_team::TELEMETRY_ENABLED {
+            return false;
+        }
         self.state.lock().settings.metrics
     }
 
     pub fn diagnostics_enabled(self: &Arc<Self>) -> bool {
+        // kot: SPEC-01 REQ-01.3 — crash diagnostics uploads are hard-disabled in zed-kot
+        #[cfg(not(test))]
+        if !kot_team::TELEMETRY_ENABLED {
+            return false;
+        }
         self.state.lock().settings.diagnostics
     }
 

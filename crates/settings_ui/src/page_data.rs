@@ -428,6 +428,7 @@ fn general_page(cx: &App) -> SettingsPage {
         ]
     }
 
+    #[allow(dead_code)] // kot: SPEC-01 REQ-01.3 — telemetry/crash toggles removed from Settings UI
     fn privacy_section() -> [SettingsPageItem; 4] {
         [
             SettingsPageItem::SectionHeader("Privacy"),
@@ -497,6 +498,7 @@ fn general_page(cx: &App) -> SettingsPage {
         ]
     }
 
+    #[allow(dead_code)] // kot: SPEC-09 — upstream Zed auto_update toggle hidden (replaced by kot_update)
     fn auto_update_section() -> [SettingsPageItem; 2] {
         [
             SettingsPageItem::SectionHeader("Auto Update"),
@@ -545,8 +547,8 @@ fn general_page(cx: &App) -> SettingsPage {
             security_section(),
             workspace_restoration_section(),
             scoped_settings_section(),
-            privacy_section(),
-            auto_update_section(),
+            // kot: SPEC-01 REQ-01.3 & SPEC-09 — omit Privacy (Zed telemetry/crash toggles)
+            // and upstream Zed Auto Update toggles so enabling them via UI is impossible.
             extensions_section(),
         )
         .into(),

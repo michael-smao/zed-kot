@@ -1,5 +1,5 @@
 use crate::multibuffer_hint::MultibufferHint;
-use client::{Client, UserStore, zed_urls};
+use client::{Client, UserStore}; // kot: zed_urls unused (cloud sign-in disabled)
 use cloud_api_types::Plan;
 use db::kvp::KeyValueStore;
 use fs::Fs;
@@ -25,7 +25,6 @@ use workspace::{
     AppState, Workspace, WorkspaceId,
     dock::DockPosition,
     item::{Item, ItemEvent},
-    notifications::NotifyResultExt as _,
     open_new, register_serializable_item, with_active_or_new_workspace,
 };
 use zed_actions::OpenOnboarding;
@@ -278,22 +277,12 @@ impl Onboarding {
         go_to_welcome_page(cx);
     }
 
-    fn handle_sign_in(&mut self, _: &SignIn, window: &mut Window, cx: &mut Context<Self>) {
-        let client = Client::global(cx);
-        let workspace = self.workspace.clone();
-
-        window
-            .spawn(cx, async move |mut cx| {
-                client
-                    .sign_in_with_optional_connect(true, &cx)
-                    .await
-                    .notify_workspace_async_err(workspace, &mut cx);
-            })
-            .detach();
+    fn handle_sign_in(&mut self, _: &SignIn, _window: &mut Window, _cx: &mut Context<Self>) {
+        // kot: SPEC-01 REQ-01.3 — Zed cloud sign-in disabled
     }
 
-    fn handle_open_account(_: &OpenAccount, _: &mut Window, cx: &mut App) {
-        cx.open_url(&zed_urls::account_url(cx))
+    fn handle_open_account(_: &OpenAccount, _: &mut Window, _cx: &mut App) {
+        // kot: SPEC-01 REQ-01.3 — Zed cloud account links disabled
     }
 
     fn render_page(&mut self, cx: &mut Context<Self>) -> AnyElement {
@@ -352,14 +341,17 @@ impl Render for Onboarding {
                                     .child(
                                         v_flex()
                                             .child(
-                                                Headline::new("Welcome to Zed")
+                                                // kot: SPEC-01 REQ-01.1 branding
+                                                Headline::new("Welcome to zed-kot")
                                                     .size(HeadlineSize::Small),
                                             )
                                             .child(
-                                                Label::new("The editor for what's next")
-                                                    .color(Color::Muted)
-                                                    .size(LabelSize::Small)
-                                                    .italic(),
+                                                Label::new(
+                                                    "Quiet, native Rust IDE for reading and signing off agent changes",
+                                                )
+                                                .color(Color::Muted)
+                                                .size(LabelSize::Small)
+                                                .italic(),
                                             ),
                                     ),
                             )
