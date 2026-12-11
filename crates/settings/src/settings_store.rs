@@ -150,6 +150,7 @@ pub struct SettingsStore {
 
     extension_settings: Option<Box<SettingsContent>>,
     server_settings: Option<Box<SettingsContent>>,
+    managed_settings: Option<Box<SettingsContent>>, // kot: SPEC-08 REQ-08.1 team-locked settings overlay
 
     language_semantic_token_rules: HashMap<SharedString, SemanticTokenRules>,
 
@@ -313,6 +314,7 @@ impl SettingsStore {
             default_settings: default_settings.clone(),
             global_settings: None,
             server_settings: None,
+            managed_settings: None, // kot: SPEC-08 REQ-08.1
             user_settings: None,
             extension_settings: None,
             language_semantic_token_rules: HashMap::default(),
@@ -1010,6 +1012,25 @@ impl SettingsStore {
         return parse_result;
     }
 
+    /// kot: SPEC-08 REQ-08.1 — sets team-managed locked settings merged with
+    /// highest precedence on top of both user and project settings.
+    pub fn set_managed_settings(
+        &mut self,
+        managed_settings_content: &str,
+        cx: &mut App,
+    ) -> Result<()> {
+        let settings = if managed_settings_content.is_empty() {
+            None
+        } else {
+            Some(Box::new(crate::parse_json_with_comments::<SettingsContent>(
+                managed_settings_content,
+            )?))
+        };
+        self.managed_settings = settings;
+        self.recompute_values(None, cx);
+        Ok(())
+    }
+
     pub fn set_server_settings(
         &mut self,
         server_settings_content: &str,
@@ -1397,6 +1418,7 @@ impl SettingsStore {
                 }
             }
             merged.merge_from_option(self.server_settings.as_deref());
+            merged.merge_from_option(self.managed_settings.as_deref()); // kot: SPEC-08 REQ-08.1
 
             // Merge `disable_ai` from all project/local settings into the global value.
             // Since `SaturatingBool` uses OR logic, if any project has `disable_ai: true`,
@@ -1473,6 +1495,7 @@ impl SettingsStore {
                 self.merged_settings.as_ref().clone()
             };
             merged_local_settings.merge_from(local_settings);
+            merged_local_settings.merge_from_option(self.managed_settings.as_deref()); // kot: SPEC-08 REQ-08.1
 
             project_settings_stack.push(merged_local_settings);
 
@@ -3474,5 +3497,43 @@ mod tests {
 
         assert!(user_schema_str.contains("\"auto_update\""));
         assert!(!project_schema_str.contains("\"auto_update\""));
+    }
+
+    #[gpui::test]
+    fn test_kot_managed_settings_override_user_and_local(cx: &mut App) {
+        let mut store = SettingsStore::test(cx);
+        let _ = store.set_user_settings(
+            r#"{ "tab_size": 2, "hard_tabs": true, "format_on_save": "off" }"#,
+            cx,
+        );
+        store
+            .set_local_settings(
+                WorktreeId::from_usize(1),
+                LocalSettingsPath::InWorktree(rel_path("proj").into()),
+                LocalSettingsKind::Settings,
+                Some(r#"{ "tab_size": 8, "hard_tabs": true }"#),
+                cx,
+            )
+            .unwrap();
+
+        store
+            .set_managed_settings(
+                r#"{
+                    "format_on_save": "on",
+                    "tab_size": 4,
+                    "hard_tabs": false,
+                    "prettier": { "tabWidth": 4, "useTabs": false },
+                    "telemetry": { "metrics": false, "diagnostics": false },
+                    "auto_update": false,
+                    "agent": { "enabled": false }
+                }"#,
+                cx,
+            )
+            .unwrap();
+
+        let global = store.merged_settings();
+        assert_eq!(global.project.all_languages.defaults.tab_size.map(|v| v.get()), Some(4));
+        assert_eq!(global.project.all_languages.defaults.hard_tabs, Some(false));
+        assert_eq!(global.auto_update, Some(false));
     }
 }

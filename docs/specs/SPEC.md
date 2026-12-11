@@ -86,8 +86,8 @@
 
 ## Phased Delivery Roadmap
 
-- **Phase 0 (Current):** Bootstrap repo, locked spec, `SPEC-01` (branding, quiet mode, zero cloud/telemetry, in-memory secrets), local Apple Silicon build + verification.
-- **Phase 1:** `SPEC-02` + `SPEC-08` core (Darcula/Islands Dark theme, JetBrains keymap & docks, `⇧⇧` Search Everywhere, `⌘O`, `⌥⌘O`, `⌘F12`, Ruff/BasedPyright/`vtsls`/Prettier + DAP debugger) → *2–3 day feel-check gate*.
-- **Phase 2:** `SPEC-03` (`kot_change_review` + Claude hooks) + `SPEC-04` (`kot_completion` managed Ollama + read-ahead + stats).
-- **Phase 3:** `SPEC-05` (`kot_anydeck`), `SPEC-06` (`kot_worktrees`), `SPEC-07` (`kot_python` + terminal restore).
-- **Phase 4:** `SPEC-08` bundled tools, `SPEC-09` signed packaging/updater, `SPEC-10` full release-check harness → team cutover from `vs-kot`.
+- **Phase 0 (Complete):** Bootstrap repo, locked spec, `SPEC-01` (branding, quiet mode, zero cloud/telemetry, in-memory secrets), local Apple Silicon build + verification.
+- **Phase 1 (Complete):** `SPEC-02` + `SPEC-08` core (IntelliJ Islands Dark/Light theme, JetBrains keymap & docks, `⇧⇧` Search Everywhere, `⌘O`, `⌥⌘O`, `⌘F12`, Ruff/BasedPyright/`vtsls`/Prettier + DAP debugger).
+- **Phase 2 (Complete):** `SPEC-03` (`kot_change_review` + Claude hooks) + `SPEC-04` (`kot_completion` managed Ollama + read-ahead + stats).
+- **Phase 3 (Complete):** `SPEC-05` (`kot_anydeck`), `SPEC-06` (`kot_worktrees`), `SPEC-07` (`kot_python` + post-RC zsh activation + terminal restore).
+- **Phase 4 (Complete):** `SPEC-08` managed/locked settings & bundled tools, `SPEC-09` Ed25519-signed packaging/updater (`kot_update`), `SPEC-10` automated packaged-app `release-check` harness.

@@ -61,6 +61,32 @@ pub const MANAGED_FORMAT_ON_SAVE: bool = true;
 pub const MANAGED_TAB_SIZE: u32 = 4;
 pub const MANAGED_HARD_TABS: bool = false;
 
+/// SPEC-08 REQ-08.1 + SPEC-01 REQ-01.2/01.3: Team-locked settings overlay
+/// merged on top of user and project settings by `SettingsStore::set_managed_settings`.
+pub const MANAGED_SETTINGS_JSON: &str = r#"{
+  "format_on_save": "on",
+  "tab_size": 4,
+  "hard_tabs": false,
+  "prettier": {
+    "tabWidth": 4,
+    "useTabs": false
+  },
+  "telemetry": {
+    "metrics": false,
+    "diagnostics": false
+  },
+  "auto_update": false,
+  "agent": {
+    "enabled": false
+  }
+}"#;
+
+/// SPEC-09 REQ-09.2: GitHub Releases `latest.json` endpoint and embedded
+/// offline Ed25519 SPKI public keys (populated via `.zed-kot/sign-release.sh --new-key`).
+pub const KOT_UPDATE_MANIFEST_URL: &str =
+    "https://github.com/michael-smao/zed-kot/releases/latest/download/latest.json";
+pub const KOT_UPDATE_PUBLIC_KEYS: &[&str] = &[];
+
 /// SPEC-06 REQ-06.2: Untracked git-ignored files copied into newly opened worktrees.
 pub const DEFAULT_WORKTREE_INCLUDE_FILES: &[&str] = &[
     ".env",

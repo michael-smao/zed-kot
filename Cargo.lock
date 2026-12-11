@@ -9660,6 +9660,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "kot_update"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "base64 0.22.1",
+ "futures 0.3.34",
+ "gpui",
+ "http_client",
+ "kot_team",
+ "parking_lot",
+ "ring",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "smol",
+ "ui",
+ "util",
+ "workspace",
+]
+
+[[package]]
 name = "kot_worktrees"
 version = "0.1.0"
 dependencies = [
@@ -22959,6 +22981,7 @@ dependencies = [
  "kot_intellij",
  "kot_python",
  "kot_team",
+ "kot_update",
  "kot_worktrees",
  "language",
  "language_extension",

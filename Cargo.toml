@@ -127,6 +127,7 @@ members = [
     "crates/kot_intellij", # kot: IntelliJ Search Everywhere, Go to Class/Symbol, contextual F7
     "crates/kot_python", # kot: Python venv discovery, post-RC zsh activation & terminal sessions (SPEC-07)
     "crates/kot_team", # kot: team defaults, quiet-mode policies, in-memory secrets
+    "crates/kot_update", # kot: offline Ed25519-signed self-updater (SPEC-09)
     "crates/kot_worktrees", # kot: Git worktree switcher & .env seeding (SPEC-06)
     "crates/language",
     "crates/language_core",
@@ -413,6 +414,7 @@ kot_completion = { path = "crates/kot_completion" } # kot:
 kot_intellij = { path = "crates/kot_intellij" } # kot:
 kot_python = { path = "crates/kot_python" } # kot:
 kot_team = { path = "crates/kot_team" } # kot:
+kot_update = { path = "crates/kot_update" } # kot:
 kot_worktrees = { path = "crates/kot_worktrees" } # kot:
 language = { path = "crates/language" }
 language_core = { path = "crates/language_core" }
@@ -902,6 +904,7 @@ resvg = { version = "0.49", default-features = false, features = [
     "memmap-fonts",
     "raster-images",
 ] }
+ring = "0.17" # kot: Ed25519 signature verification in kot_update
 rsa = { version = "0.9", default-features = false, features = ["std", "u64_digit"] }
 jupyter-zmq-client = { version = "3.0.0", default-features = false, features = [
     "async-dispatcher-runtime", "aws-lc-rs"

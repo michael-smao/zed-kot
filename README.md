@@ -22,14 +22,36 @@ Built for internal team use on macOS Apple Silicon (`aarch64-apple-darwin`). Ind
 - All custom logic lives in isolated `crates/kot_*` workspace crates.
 - Minimal edits to upstream crates carry a `// kot:` marker comment; run `.zed-kot/kot-diff.sh` to audit every divergence from upstream.
 
-## Build & run locally (macOS Apple Silicon)
+## Build, package & release (macOS Apple Silicon)
 
 ```bash
-# Run unit tests for custom crates
-cargo test -p kot_team
+# Run unit tests for all custom crates + settings
+cargo test -p kot_team -p kot_intellij -p kot_change_review -p kot_completion \
+  -p kot_anydeck -p kot_worktrees -p kot_python -p kot_update -p settings --lib
 
-# Build and launch zed-kot (automatically enables gpui runtime_shaders if full Xcode isn't installed)
+# Build and launch zed-kot locally (auto-enables runtime_shaders when full Xcode isn't installed)
 .zed-kot/run.sh /path/to/project
+
+# Optional: stage pinned darwin-arm64 Ruff, BasedPyright, Prettier, and vtsls for offline bundling
+.zed-kot/fetch-tools.sh
+
+# Package zed-kot.app + zed-kot-darwin-arm64.zip + latest.json (use --debug for fast local checks)
+.zed-kot/package.sh --debug   # or .zed-kot/package.sh for an optimized stripped release
+
+# Run the SPEC-10 end-to-end packaged-app release check
+.zed-kot/release-check/run.py
+
+# One-time offline Ed25519 release signing key setup (kept only on publisher Mac at ~/.zed-kot-release/)
+.zed-kot/sign-release.sh --new-key
+# Paste the printed SPKI public key into KOT_UPDATE_PUBLIC_KEYS in crates/kot_team/src/policy.rs,
+# rebuild with .zed-kot/package.sh, sign with .zed-kot/sign-release.sh, and publish:
+.zed-kot/release.sh /path/to/release-notes.md
+```
+
+### Teammate install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/michael-smao/zed-kot/main/.zed-kot/install.sh | sh
 ```
 
 > Full release packaging with precompiled `.metallib` shaders requires Xcode (`xcrun metal`). For local development with Command Line Tools only, `.zed-kot/run.sh` automatically builds with `--features runtime_shaders`.

@@ -157,6 +157,7 @@ kot_completion.workspace = true # kot:
 kot_intellij.workspace = true # kot:
 kot_python.workspace = true # kot:
 kot_team.workspace = true # kot:
+kot_update.workspace = true # kot:
 kot_worktrees.workspace = true # kot:
 language.workspace = true
 language_extension.workspace = true

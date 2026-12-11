@@ -208,6 +208,7 @@ static STARTUP_TIME: OnceLock<Instant> = OnceLock::new();
 
 fn main() {
     STARTUP_TIME.get_or_init(|| Instant::now());
+    kot_team::append_bundled_tools_to_path(); // kot: SPEC-08 REQ-08.2 append bundled tools to PATH
 
     // If this process was re-executed as a Linux sandbox helper, run that mode
     // without returning. Must run before argument parsing: the wrapped command's
@@ -508,6 +509,12 @@ fn main() {
             AppCommitSha::set_global(app_commit_sha, cx);
         }
         settings::init(cx);
+        // kot: SPEC-08 REQ-08.1 — enforce team-locked formatting & privacy settings
+        SettingsStore::update_global(cx, |store, cx| {
+            store
+                .set_managed_settings(kot_team::MANAGED_SETTINGS_JSON, cx)
+                .log_err();
+        });
         zlog_settings::init(cx);
         zed::watch_settings_files(fs.clone(), cx);
         handle_keymap_file_changes(user_keymap_file_rx, user_keymap_watcher, cx);
@@ -769,6 +776,7 @@ fn main() {
         kot_anydeck::init(cx); // kot: SPEC-05 Anydeck Unix socket bridge
         kot_worktrees::init(cx); // kot: SPEC-06 Git worktree switcher & .env seeding
         kot_python::init(cx); // kot: SPEC-07 Python venv discovery & post-RC zsh activation
+        kot_update::init(app_state.client.http_client(), cx); // kot: SPEC-09 Ed25519-signed self-updater
         project_panel::init(cx);
         outline_panel::init(cx);
         tasks_ui::init(cx);
